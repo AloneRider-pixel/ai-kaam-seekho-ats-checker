@@ -1,0 +1,1 @@
+Backend developer: Python, FastAPI, SQL, Docker, AWS, REST APIs, Git.
