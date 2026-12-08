@@ -43,7 +43,7 @@ textarea:focus{outline:2px solid var(--b);border-color:transparent}
 .res{margin-top:30px;animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center}@media(max-width:760px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
 .gauge{position:relative;width:240px;height:240px}
-.gauge svg{transform:rotate(-90deg)}.gauge .trk{stroke:#1a2644}.gauge .bar{stroke-linecap:round;stroke-dasharray:439.8;stroke-dashoffset:439.8;animation:fill 1.6s .2s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 12px var(--c))}
+.gauge svg{transform:rotate(-90deg);overflow:visible}.gauge .trk{stroke:#1a2644}.gauge .bar{stroke-linecap:round;stroke-dasharray:439.8;stroke-dashoffset:439.8;animation:fill 1.6s .2s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 12px var(--c))}
 @keyframes fill{to{stroke-dashoffset:var(--off)}}
 .gauge .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .gauge .num b{font:800 78px/1 "Bricolage Grotesque";letter-spacing:-3px}.gauge .num small{color:var(--mut);font:500 12px "JetBrains Mono";text-transform:uppercase;letter-spacing:1px}
