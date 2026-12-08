@@ -1,23 +1,23 @@
 # AI Kaam Seekho: Free ATS Resume Checker (Python)
 
-A small Python script that compares your resume with a job description and tells you which skills the job asks for that your resume does not mention.
+Checks your resume against a job description and tells you what to fix: missing keywords, missing sections, weak bullets, format problems.
 
-**Important:** this is a keyword-match estimate. It is not the real ATS of any company, and a high score does not guarantee an interview. Real hiring systems differ. Use it to spot missing keywords, then only add skills you truly have.
+**Important:** this is a keyword and structure estimate. It is not the real ATS of any company, and a high score does not guarantee an interview. Real hiring systems differ. Use it to spot fixable gaps, and only add skills you truly have.
 
-## Use it
+![Web version](screenshot-web.png)
+
+## Two ways to use it
+
+**1. Web version** (no install): upload a PDF or paste text, paste the job post, see the score, missing keywords and fixes. Nothing is stored; the file is read in memory. Live link: see the pinned comment on the AI Kaam Seekho channel (also in the repo description once deployed).
+
+Run it yourself:
 
 ```bash
 pip install -r requirements.txt
-python ats_checker.py sample_resume.pdf sample_jd_backend.txt
+python app.py        # http://localhost:5000
 ```
 
-Output on the included sample files:
-
-```
- 78/100  sample_jd_backend.txt  missing: docker, aws
-```
-
-Check one resume against several jobs at once:
+**2. Command line**
 
 ```bash
 python ats_checker.py sample_resume.pdf sample_jd_backend.txt sample_jd_data.txt sample_jd_ml.txt
@@ -29,23 +29,47 @@ python ats_checker.py sample_resume.pdf sample_jd_backend.txt sample_jd_data.txt
  50/100  sample_jd_ml.txt       missing: machine learning, docker, aws
 ```
 
+Full report (sections, bullets, format, ordered fixes):
+
+```bash
+python ats_checker.py sample_resume_full.pdf sample_jd_backend.txt --report
+```
+
+![CLI report](screenshot-cli.png)
+
 Add `--json` for machine-readable output. Resume can be `.pdf` or `.txt`.
 
-The `sample_*` files are made up for the demo.
+## What it checks
 
-## How the score works
+| Check | How it is scored |
+|---|---|
+| Keyword match | Weighted skills from the job post (core = 2, nice to have = 1, aliases like postgres = sql) found in your resume. Skills outside the table in `ats_core.py` are ignored; edit it for your field. |
+| Contact | Email, phone, LinkedIn, GitHub present. |
+| Sections | Experience, Education, Skills headings found (plus Summary or Projects). |
+| Bullets | Share starting with an action verb, share with a number, weak phrases ("responsible for", "worked on"), very long bullets. If your PDF drops bullet symbols, sentence-like lines inside Experience/Projects are used instead. |
+| Format | Word count (too short can mean a scanned PDF), too long, page count, odd symbols. |
 
-- The script has a skills table (`SKILLS` in `ats_checker.py`). Each skill has a weight: 2 for a core skill, 1 for nice to have, plus aliases (for example `postgres` counts as `sql`).
-- It finds which skills appear in the job description. Those are the "needed" skills.
-- Score = weight of needed skills found in your resume / total weight of needed skills, times 100.
-- Skills not in the table are ignored. Edit the table to fit your field.
+Overall estimate = 60% keyword match + 40% resume quality when a job description is given; quality only otherwise.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q      # 17 tests covering scoring, sections, bullets, and the web form
+```
+
+## Deploy your own (free)
+
+`render.yaml` is included: connect the repo on Render, free web service, start command `gunicorn app:app`.
 
 ## Limits
 
-- Keyword match only. No layout, formatting or experience-level checks.
-- Scanned PDFs (images) have no text, so they score 0.
-- The sample resume is made up ("Rahul Sharma"), not a real person.
+- Keyword and structure heuristics only. It does not know any employer's real rules.
+- Scanned PDFs (images) have no text and will be flagged.
+- Skill list is small (Python and data/backend roles). Add yours in `ats_core.py`.
+- Section and bullet detection is rule-based and can miss unusual layouts.
+- The `sample_*` files are made up ("Rahul Sharma"), not a real person.
 
 ## Channel
 
-Built on the AI Kaam Seekho YouTube channel, Python for Jobs series, Part 1. MIT license, use it freely.
+Built on the AI Kaam Seekho YouTube channel, Python for Jobs series. MIT license, use it freely.
