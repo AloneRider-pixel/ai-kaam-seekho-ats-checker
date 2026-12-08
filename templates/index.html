@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ATS Resume Checker | AI Kaam Seekho</title>
+<style>
+:root{--bg:#0b1220;--card:#121c33;--tx:#fff;--mut:#9fb0d0;--y:#ffd60a;--b:#2f6bff;--g:#22c55e;--r:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:24px 16px 60px}h1{font-size:34px;line-height:1.15;margin:8px 0}
+h1 span{color:var(--y)}.ribbon{display:inline-block;background:var(--b);color:#fff;font-weight:800;padding:4px 12px;border-radius:6px;letter-spacing:.5px;font-size:13px}
+.note{color:var(--mut);font-size:14px}.card{background:var(--card);border-radius:14px;padding:18px;margin:16px 0}
+label{font-weight:700;display:block;margin:12px 0 6px}textarea,input[type=file]{width:100%;background:#0b1428;color:#fff;border:1px solid #2a3a63;border-radius:10px;padding:10px}
+textarea{min-height:130px}button{background:var(--y);color:#111;border:0;font-weight:800;font-size:17px;padding:12px 22px;border-radius:10px;cursor:pointer;margin-top:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap}.gauge{flex:0 0 150px;text-align:center}.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;margin:auto}
+.ring b{background:var(--card);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-size:38px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;margin:3px;font-weight:700;font-size:14px}.miss{background:#3b1220;color:#ff8a9a}.ok{background:#0f2e1c;color:#7be3a2}
+.bar{background:#0b1428;border-radius:99px;height:10px;overflow:hidden}.bar i{display:block;height:100%}
+ul{padding-left:20px}.err{background:#3b1220;color:#ffb3bd;padding:10px 14px;border-radius:10px}
+footer{color:var(--mut);font-size:13px;margin-top:30px}a{color:var(--y)}
+</style></head><body><div class="w">
+<span class="ribbon">FREE TOOL</span>
+<h1>Tumhara resume <span>ATS</span> mein kyun reject hota hai?</h1>
+<p class="note">Upload your resume, paste the job description, see missing keywords and fixes. <b>This is a keyword and structure estimate, not any company's real ATS.</b> Nothing is stored.</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card">
+<label>Resume PDF</label><input type="file" name="resume_pdf" accept="application/pdf">
+<label>...or paste resume text</label><textarea name="resume_text" placeholder="Paste your resume text">{{ resume_text }}</textarea>
+<label>Job description (paste the full post)</label><textarea name="jd" placeholder="Paste the job description">{{ jd }}</textarea>
+<button type="submit">Check my resume</button></form>
+{% if result %}{% set r=result %}{% set k=r.keyword %}
+{% set main = k.score if (k and k.score is not none) else r.overall %}
+{% set col = 'var(--g)' if main>=75 else ('var(--y)' if main>=50 else 'var(--r)') %}
+<div class="card"><div class="row"><div class="gauge"><div class="ring" style="background:conic-gradient({{col}} {{main*3.6}}deg,#22304f 0)"><b>{{ main }}</b></div>
+<div class="note">{{ 'Keyword match' if (k and k.score is not none) else 'Resume quality' }}</div></div>
+<div style="flex:1;min-width:240px"><b>Overall estimate: {{ r.overall }}/100</b> <span class="note">(60% keywords + 40% quality when a job post is given)</span>
+{% for name,val in [('Contact',r.contact.score),('Sections',r.sections.score),('Bullets',r.bullets.score),('Format',r.format.score)] %}
+<div style="margin-top:8px">{{name}} {{val}}<div class="bar"><i style="width:{{val}}%;background:{{'var(--g)' if val>=75 else ('var(--y)' if val>=50 else 'var(--r)')}}"></i></div></div>{% endfor %}</div></div></div>
+{% if k %}<div class="card"><b>Skills the job asks for</b><div>
+{% for s in k.matched %}<span class="pill ok">{{s}}</span>{% endfor %}{% for s in k.missing %}<span class="pill miss">missing: {{s}}</span>{% endfor %}
+{% if not k.needed %}<span class="note">No skills from our table found in this job post.</span>{% endif %}</div></div>{% endif %}
+<div class="card"><b>Fix these first</b><ol>{% for f in r.fixes %}<li>{{f}}</li>{% endfor %}</ol>
+{% if r.bullets.count %}<div class="note">{{r.bullets.count}} bullets: {{r.bullets.action_verb}} start with an action verb, {{r.bullets.quantified}} have numbers.</div>{% endif %}
+<div class="note">Sections found: {{ r.sections.found.keys()|list|join(', ') or 'none' }}.</div></div>
+{% endif %}
+<footer>{{ 'Open source (MIT): ' }}<a href="https://github.com/AloneRider-pixel/ai-kaam-seekho-ats-checker">github.com/AloneRider-pixel/ai-kaam-seekho-ats-checker</a> | AI Kaam Seekho, Python for Jobs. Only add skills you truly have.</footer>
+</div></body></html>
