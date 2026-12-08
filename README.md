@@ -8,7 +8,7 @@ Checks your resume against a job description and tells you what to fix: missing 
 
 ## Two ways to use it
 
-**1. Web version** (no install): upload a PDF or paste text, paste the job post, see the score, missing keywords and fixes. Nothing is stored; the file is read in memory. Live link: see the pinned comment on the AI Kaam Seekho channel (also in the repo description once deployed).
+**1. Web version** (no install): upload a PDF or paste text, paste the job post, see the score, missing keywords and fixes. Nothing is stored; the file is read in memory. Live: https://ai-kaam-seekho-ats-checker.onrender.com (free hosting, so the first load after idle can take about a minute).
 
 Run it yourself:
 
