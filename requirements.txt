@@ -1,1 +1,3 @@
-pypdf
+flask>=3.0
+pypdf>=4.0
+gunicorn>=21.2
