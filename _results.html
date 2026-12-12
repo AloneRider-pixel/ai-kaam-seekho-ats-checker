@@ -56,7 +56,7 @@
   <div class="txt">
     {% if result.match %}
       <h2>{{ result.match.score }}% match with this job post</h2>
-      <p>{{ result.match.counts.covered }} of {{ result.match.counts.total }} requirements are clearly covered, {{ result.match.counts.partial }} partly, {{ result.match.counts.missing }} not at all. The {{ result.overall }} above also counts how your resume reads on its own.</p>
+      <p>{{ result.match.counts.covered }} of {{ result.match.counts.total }} requirements {% if result.match.counts.covered == 1 %}is{% else %}are{% endif %} clearly covered{% if result.match.counts.partial %}, {{ result.match.counts.partial }} partly{% endif %}{% if result.match.counts.missing %}, {{ result.match.counts.missing }} not at all{% endif %}. The {{ result.overall }} above also counts how your resume reads on its own.</p>
     {% else %}
       <h2>Resume quality {{ result.quality }} of 100</h2>
       <p>No job post was compared, so this is how the resume reads on its own: contact, headings, bullets and length.</p>
