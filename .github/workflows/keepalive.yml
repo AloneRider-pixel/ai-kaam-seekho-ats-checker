@@ -1,0 +1,30 @@
+name: keep-alive
+
+# Render's free tier spins the service down after inactivity, and the first
+# visitor then waits about 40 seconds on a loading screen. A request every
+# ten minutes keeps it awake during the day at no cost.
+#
+# Add this file at .github/workflows/keepalive.yml on main. Nothing else is
+# needed: no secret, no token, no account.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wake the ATS checker
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 \
+              https://ai-kaam-seekho-ats-checker.onrender.com/ || true)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "service did not answer with 200; leaving it for the next run"
+          exit 0
