@@ -1,0 +1,156 @@
+<style>
+  .score{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin:26px 0 8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .ring{position:relative;width:132px;height:132px;flex:0 0 auto}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .num b{font-size:34px;line-height:1;letter-spacing:-.02em}
+  .ring .num small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+  .score .txt{flex:1;min-width:240px}
+  .score h2{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+  .score p{margin:0;color:var(--muted);font-size:14px}
+  .subs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .sub{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted)}
+  .sub b{color:var(--ink);font-size:15px}
+  h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;font-weight:700}
+  .fix{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .fix .head{display:flex;gap:12px;align-items:flex-start}
+  .fix .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .fix h4{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+  .pts{margin-left:auto;font-size:12px;font-weight:700;color:var(--good);background:var(--good-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .fix .why{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .add{position:relative;margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 54px 12px 12px}
+  .add pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0f172a}
+  .add .cap{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px}
+  .add button{position:absolute;top:9px;right:9px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:12px;padding:5px 9px;cursor:pointer;color:var(--muted)}
+  .add button:hover{color:var(--ink);border-color:#b9c0cc}
+  .note{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 11px;margin-top:10px}
+  .before{font-size:13px;color:var(--muted);margin-top:10px}
+  .before s{color:var(--bad)}
+  table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  table.t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f8fafc;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}
+  table.t td{padding:11px 12px;border-bottom:1px solid #f1f3f6;vertical-align:top}
+  table.t tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .ok{background:var(--good-soft);color:var(--good)} .part{background:var(--warn-soft);color:var(--warn)} .miss{background:var(--bad-soft);color:var(--bad)}
+  .bar{height:6px;background:#eef0f4;border-radius:99px;overflow:hidden;margin-top:7px;min-width:70px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:720px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .q b{display:block;font-size:20px;letter-spacing:-.02em}
+  .q span{font-size:12px;color:var(--muted)}
+  details.more{margin-top:14px}
+  details.more summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:600}
+  .fnote{font-size:13px;color:var(--muted);margin:8px 0 0}
+</style>
+
+<div class="score">
+  <div class="ring">
+    <svg width="132" height="132" viewBox="0 0 132 132">
+      <circle cx="66" cy="66" r="56" fill="none" stroke="#eef0f4" stroke-width="12"></circle>
+      <circle cx="66" cy="66" r="56" fill="none" stroke="#1d4ed8" stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="351.9" stroke-dashoffset="{{ 351.9 - (result.overall / 100 * 351.9) }}"></circle>
+    </svg>
+    <div class="num"><b>{{ result.overall }}</b><small>of 100</small></div>
+  </div>
+  <div class="txt">
+    {% if result.match %}
+      <h2>{{ result.match.score }}% match with this job post</h2>
+      <p>{{ result.match.counts.covered }} of {{ result.match.counts.total }} requirements are clearly covered, {{ result.match.counts.partial }} partly, {{ result.match.counts.missing }} not at all. The {{ result.overall }} above also counts how your resume reads on its own.</p>
+    {% else %}
+      <h2>Resume quality {{ result.quality }} of 100</h2>
+      <p>No job post was compared, so this is how the resume reads on its own: contact, headings, bullets and length.</p>
+    {% endif %}
+    <div class="subs">
+      {% if result.match %}<div class="sub">Job post match <b>{{ result.match.score }}%</b></div>{% endif %}
+      <div class="sub">Resume quality <b>{{ result.quality }}</b></div>
+      <div class="sub">{{ result.stats.words }} words{% if result.stats.pages %}, {{ result.stats.pages }} page{{ 's' if result.stats.pages > 1 }}{% endif %}, {{ result.stats.bullets }} bullets</div>
+    </div>
+  </div>
+</div>
+
+{% if result.jd_note %}<div class="banner">{{ result.jd_note }}</div>{% endif %}
+
+<h3 class="sec">The three changes that move the number most</h3>
+{% for f in result.fixes %}
+  <div class="fix">
+    <div class="head">
+      <div class="n">{{ loop.index }}</div>
+      <h4>{{ f.title }}</h4>
+      <div class="pts">+{{ f.impact }} pts</div>
+    </div>
+    <p class="why">{{ f.why }}</p>
+    {% if f.before %}<p class="before">You wrote: <s>{{ f.before }}</s></p>{% endif %}
+    <div class="add">
+      <div class="cap">{{ 'Change it to' if f.before else 'Add this' }}</div>
+      <pre>{{ f.add }}</pre>
+      <button type="button" data-copy>Copy</button>
+    </div>
+    {% if f.add2 %}
+    <div class="add">
+      <div class="cap">and one bullet that proves it</div>
+      <pre>{{ f.add2 }}</pre>
+      <button type="button" data-copy>Copy</button>
+    </div>
+    {% endif %}
+    {% if f.note %}<div class="note">{{ f.note }}</div>{% endif %}
+  </div>
+{% endfor %}
+{% if result.fixes|length < 3 %}
+  <p class="fnote">Only {{ result.fixes|length }} fix{{ 'es' if result.fixes|length > 1 else '' }} found that would move the number. That is a good sign.</p>
+{% endif %}
+
+{% if result.match %}
+<h3 class="sec">How you match, section by section</h3>
+<table class="t">
+  <tr><th>Part of the job post</th><th>What it asks</th><th>Covered</th><th style="width:120px">Score</th></tr>
+  {% for s in result.match.sections %}
+  <tr>
+    <td><strong>{{ s.name }}</strong><br><span style="font-size:12px;color:var(--muted)">{{ 'must have' if s.kind == 'must' else ('responsibilities' if s.kind == 'resp' else 'nice to have') }}</span></td>
+    <td>{{ s.total }} line{{ 's' if s.total > 1 }}</td>
+    <td>{{ s.covered }} clear{% if s.partial %}, {{ s.partial }} partly{% endif %}</td>
+    <td>{{ s.score }}%<div class="bar"><i style="width:{{ s.score }}%"></i></div></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<details class="more">
+  <summary>Show every line of the job post and whether your resume answers it</summary>
+  <table class="t" style="margin-top:12px">
+    <tr><th>What the job post asks</th><th style="width:110px">Your resume</th></tr>
+    {% for s in result.match.sections %}{% for i in s['items'] %}
+    <tr>
+      <td>{{ i.text }}{% if i.have %}<br><span style="font-size:12px;color:var(--muted)">Found: {{ i.have|join(', ') }}</span>{% endif %}</td>
+      <td><span class="pill {{ 'ok' if i.status == 'covered' else ('part' if i.status == 'partial' else 'miss') }}">{{ 'Covered' if i.status == 'covered' else ('Partly' if i.status == 'partial' else 'Missing') }}</span></td>
+    </tr>
+    {% endfor %}{% endfor %}
+  </table>
+</details>
+{% endif %}
+
+<h3 class="sec">How your resume scores on its own</h3>
+<div class="qgrid">
+  <div class="q"><b>{{ result.contact.score }}</b><span>Contact line</span></div>
+  <div class="q"><b>{{ result.sections }}</b><span>Headings</span></div>
+  <div class="q"><b>{{ result.bullets.score }}</b><span>Bullets</span></div>
+  <div class="q"><b>{{ result.format.score }}</b><span>Length and format</span></div>
+</div>
+<p class="fnote">
+  {{ result.bullets.count }} bullets, {{ result.bullets.action_verb }} start with a verb, {{ result.bullets.quantified }} carry a number{% if result.bullets.weak %}, {{ result.bullets.weak|length }} use weak phrasing{% endif %}.
+  {% for n in result.format.notes %}{{ n }} {% endfor %}
+</p>
+
+{% if result.all_fixes|length > result.fixes|length %}
+<details class="more">
+  <summary>Other fixes, smaller effect</summary>
+  {% for f in result.all_fixes[result.fixes|length:] %}
+    <div class="fix" style="margin-top:12px">
+      <div class="head"><div class="n" style="background:#98a2b3">{{ loop.index }}</div><h4>{{ f.title }}</h4><div class="pts" style="color:var(--muted);background:#f2f4f7">+{{ f.impact }} pts</div></div>
+      <p class="why">{{ f.why }}</p>
+      <div class="add"><pre>{{ f.add }}</pre><button type="button" data-copy>Copy</button></div>
+    </div>
+  {% endfor %}
+</details>
+{% endif %}
+
+<p class="fnote" style="margin-top:22px"><strong>{{ result.disclaimer }}</strong></p>
