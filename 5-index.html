@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ATS Resume Check | AI Kaam Seekho</title>
+<meta name="description" content="Upload your resume PDF and the job post. See how well they match, section by section, and the three changes that move the score most.">
+<style>
+  :root{
+    --ink:#101828; --muted:#5b6577; --line:#e4e7ec; --bg:#f6f7f9; --card:#fff;
+    --accent:#1d4ed8; --accent-soft:#eef2ff; --good:#067647; --good-soft:#ecfdf3;
+    --warn:#b54708; --warn-soft:#fffaeb; --bad:#b42318; --bad-soft:#fef3f2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 72px}
+  header.top{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .brand{font-weight:700;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#fff}
+  h1{font-size:clamp(26px,4.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+  .lede{color:var(--muted);margin:0 0 22px;max-width:62ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  form .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){form .grid{grid-template-columns:1fr}}
+  label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+  .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .drop{border:1.5px dashed #c9cfda;border-radius:12px;padding:22px 16px;text-align:center;background:#fbfcfd;cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+  .drop strong{display:block;font-size:15px}
+  .drop small{color:var(--muted)}
+  .drop .file{margin-top:8px;font-size:13px;color:var(--good);font-weight:600;word-break:break-all}
+  textarea{width:100%;min-height:172px;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 inherit;resize:vertical;background:#fff}
+  textarea:focus,input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  details.paste{margin-top:14px}
+  details.paste summary{cursor:pointer;font-size:14px;color:var(--muted)}
+  .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+  button.go{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer}
+  button.go:hover{background:#1a43b8}
+  .ghost{font-size:14px;color:var(--muted)}
+  .err{background:var(--bad-soft);border:1px solid #fecdca;color:var(--bad);border-radius:12px;padding:12px 14px;margin:18px 0 0;font-size:14px}
+  .banner{background:var(--accent-soft);border:1px solid #c7d2fe;color:#1e3a8a;border-radius:12px;padding:11px 14px;font-size:14px;margin:18px 0}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;line-height:1.6}
+  footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">AI Kaam <span>Seekho</span></div>
+    <div class="tag">Free tool</div>
+  </header>
+
+  <h1>Does your resume match this job?</h1>
+  <p class="lede">Upload your resume PDF and paste the job post. You get how well they match, section by section, and the three changes that move the number most, with the exact words to add.</p>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" id="f">
+      <div class="grid">
+        <div>
+          <label class="lbl" for="resume">Your resume</label>
+          <div class="drop" id="drop">
+            <strong>Upload a PDF</strong>
+            <small>or a .docx, up to 5 MB. Read in memory, never stored.</small>
+            <div class="file" id="fname"></div>
+            <input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" hidden>
+          </div>
+          <p class="hint">A text PDF from Word or Google Docs works best. A scan or a photo has no text to read.</p>
+        </div>
+        <div>
+          <label class="lbl" for="jd">The job post</label>
+          <textarea id="jd" name="jd" placeholder="Paste the whole posting here, including the Requirements and Responsibilities sections.">{{ jd }}</textarea>
+          <p class="hint">The requirements are what the check compares against, so include them.</p>
+        </div>
+      </div>
+
+      <details class="paste" {% if resume_text %}open{% endif %}>
+        <summary>No PDF? Paste your resume text instead</summary>
+        <textarea name="resume_text" placeholder="Paste your resume text here" style="margin-top:10px">{{ resume_text }}</textarea>
+      </details>
+
+      <div class="actions">
+        <button class="go" type="submit">Check my resume</button>
+        <a class="ghost" href="/?sample=1">See a sample result</a>
+      </div>
+    </form>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  </div>
+
+  {% if result %}
+    {% include "_results.html" %}
+  {% endif %}
+
+  <footer>
+    <p><strong>What this is.</strong> {{ result.disclaimer if result else "An estimate from the words in your resume and the job post, not any company's real ATS. A good score does not promise an interview." }}</p>
+    <p>Your file is read in memory and dropped after the response. Nothing is saved, no account, no signup. Built on the AI Kaam Seekho channel. <a href="https://github.com/AloneRider-pixel/ai-kaam-seekho-ats-checker">Code on GitHub</a>.</p>
+  </footer>
+</div>
+
+<script>
+  const drop = document.getElementById('drop');
+  const input = document.getElementById('resume');
+  const fname = document.getElementById('fname');
+  function show(){ if(input.files.length){ fname.textContent = input.files[0].name; } }
+  drop.addEventListener('click', () => input.click());
+  input.addEventListener('change', show);
+  ['dragenter','dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', ev => { if(ev.dataTransfer.files.length){ input.files = ev.dataTransfer.files; show(); } });
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.parentElement.querySelector('code, pre').innerText;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch(e) { btn.textContent = 'Select and copy'; }
+      setTimeout(() => btn.textContent = 'Copy', 1600);
+    });
+  });
+</script>
+</body>
+</html>
