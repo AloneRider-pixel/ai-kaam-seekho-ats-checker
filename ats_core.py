@@ -38,7 +38,7 @@ evaluated evaluate researched research fixed fix documented document used use su
 ran run reviewed review coordinated coordinate drafted draft prepared prepare owned own drove drive presented present
 planned plan audited audit validated validate verified verify troubleshot troubleshoot resolved resolve""".split())
 WEAK = ["responsible for", "worked on", "helped with", "helped in", "involved in", "assisted in", "duties included"]
-BULLET = re.compile(r"^\s*([\u2022\u25cf\u25aa\-\*\u2013>]|\d+[.)])\s+")
+BULLET = re.compile(r"^\s*([^\w\s]|[\ue000-\uf8ff]|\d+[.)])\s+")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(\+?\d[\d\s\-()]{8,}\d)")
 
