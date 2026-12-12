@@ -28,10 +28,15 @@ SECTIONS = {
     "skills": r"^(technical\s+)?skills\b",
     "projects": r"^(personal\s+|academic\s+)?projects?\b",
 }
-ACTION_VERBS = set("""built developed designed implemented created led managed automated analyzed analysed
-optimized optimised reduced increased improved deployed launched wrote delivered migrated integrated
-tested trained shipped maintained architected scaled debugged refactored collaborated mentored
-engineered configured monitored processed visualized visualised cleaned evaluated researched""".split())
+ACTION_VERBS = set("""built build developed develop designed design implemented implement created create
+led lead managed manage automated automate analyzed analyse analysed analyze optimized optimise optimised optimize
+reduced reduce increased increase improved improve deployed deploy launched launch wrote write delivered deliver
+migrated migrate integrated integrate tested test trained train shipped ship maintained maintain architected architect
+scaled scale debugged debug refactored refactor collaborated collaborate mentored mentor engineered engineer
+configured configure monitored monitor processed process visualized visualise visualised visualize cleaned clean
+evaluated evaluate researched research fixed fix documented document used use supported support handled handle
+ran run reviewed review coordinated coordinate drafted draft prepared prepare owned own drove drive presented present
+planned plan audited audit validated validate verified verify troubleshot troubleshoot resolved resolve""".split())
 WEAK = ["responsible for", "worked on", "helped with", "helped in", "involved in", "assisted in", "duties included"]
 BULLET = re.compile(r"^\s*([\u2022\u25cf\u25aa\-\*\u2013>]|\d+[.)])\s+")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
